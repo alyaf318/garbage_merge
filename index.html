@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Garbage Merge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Start screen -->
+  <div id="start-overlay">
+    <div id="start-bg"></div>
+    <img class="start-char" id="sc-gum"     src="assets/char_2.png" alt="">
+    <img class="start-char" id="sc-receipt" src="assets/char_3.png" alt="">
+    <img class="start-char" id="sc-apple"   src="assets/char_6.png" alt="">
+    <img class="start-char" id="sc-ball"    src="assets/char_9.png" alt="">
+    <img class="start-char" id="sc-lid"     src="assets/char_5.png" alt="">
+    <img class="start-char" id="sc-screw"   src="assets/char_1.png" alt="">
+    <div id="start-made-by">made by <a href="https://t.me/anonimwombat" id="start-made-by-link" target="_blank" rel="noopener">alya f</a></div>
+    <div id="start-content">
+      <h1 id="start-title">GARBAGE<br>MERGE</h1>
+      <p id="start-subtitle">Выбрасывай мусор в&nbsp;бак<br>и&nbsp;соединяй одинаковые объекты.<br>Не&nbsp;дай мусорному монстру выбраться наружу!</p>
+      <button id="start-btn">ИГРАТЬ</button>
+    </div>
+  </div>
+
+  <div id="game-wrapper">
+    <div id="top-bar">
+      <button id="info-btn" title="Таблица эволюции">i</button>
+      <h1 id="title">Garbage Merge</h1>
+      <div id="score-panel">
+        <div id="next-panel">
+          <span class="label">Следующий</span>
+          <canvas id="next-canvas" width="60" height="60"></canvas>
+        </div>
+        <div id="score-box">
+          <span class="label">Счёт</span>
+          <span id="score">0</span>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="game-canvas" width="400" height="550"></canvas>
+
+    <!-- Game Over overlay -->
+    <div id="gameover-overlay" class="hidden">
+      <div id="gameover-box">
+        <svg id="gameover-icon" width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M134.875 189.166H50.1561C47.2526 189.166 44.8209 186.967 44.5299 184.078L33.8369 77.9253H151.194L140.501 184.078C140.21 186.967 137.779 189.166 134.875 189.166Z" fill="#888888" stroke="#888888" stroke-width="3.68261" stroke-miterlimit="10"/>
+          <path d="M124.495 96.6794L118.206 167.897" stroke="#DEDEDE" stroke-width="4.14295" stroke-miterlimit="10" stroke-linecap="round"/>
+          <path d="M60.5837 96.6794L66.8718 167.889" stroke="#DEDEDE" stroke-width="4.14295" stroke-miterlimit="10" stroke-linecap="round"/>
+          <path d="M92.5156 167.888V96.6794" stroke="#DEDEDE" stroke-width="4.14295" stroke-miterlimit="10" stroke-linecap="round"/>
+          <path d="M105.874 22.7038L104.468 16.2807C103.801 13.2299 100.786 11.2979 97.7356 11.9654L68.0424 18.4621C64.9916 19.1296 63.0596 22.1441 63.7271 25.1949L65.1324 31.618" stroke="#DEDEDE" stroke-width="4.60326" stroke-miterlimit="10"/>
+          <path d="M147.768 27.0541L143.557 27.9756C143.482 27.9919 143.408 27.9447 143.392 27.8698L142.858 25.4276C142.26 22.693 139.558 20.9612 136.823 21.5597L36.5328 43.5031C33.7983 44.1014 32.0664 46.8033 32.6649 49.5379L33.1992 51.9801C33.2156 52.0549 33.1683 52.1286 33.0935 52.1451L28.8821 53.0666C25.533 53.7994 23.412 57.1085 24.1448 60.4577L25.3139 65.8009L156.329 37.135L155.159 31.7918C154.426 28.4423 151.117 26.3213 147.768 27.0541Z" fill="#888888" stroke="#888888" stroke-width="3.22228" stroke-miterlimit="10"/>
+          <path d="M154.643 73H55L162.444 42C166.692 42 176 43.1312 176 55.8392C176 68.5473 161.594 71.4115 154.643 73Z" fill="#FDA4BC"/>
+        </svg>
+        <h2>Мусор переполнен!</h2>
+        <p><span class="go-label">Счёт:</span> <strong id="final-score">0</strong></p>
+        <p id="best-line"><span class="go-label">Рекорд:</span> <strong id="best-score-display">0</strong></p>
+        <button id="restart-btn">Играть снова</button>
+      </div>
+    </div>
+
+    <!-- Info modal -->
+    <div id="info-overlay" class="hidden">
+      <div id="info-box">
+        <button id="info-close">✕</button>
+        <div id="how-to-play">
+          <h2>Как играть?</h2>
+          <p>Выбрасывай мусор и&nbsp;собирай из&nbsp;него новые объекты, но&nbsp;следи, чтобы бак не&nbsp;переполнился!</p>
+        </div>
+        <h2 id="evo-title">Эволюция объектов</h2>
+        <div id="evo-table"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="made-by">made by <a href="https://t.me/anonimwombat" id="made-by-link" target="_blank" rel="noopener">alya f</a></div>
+
+  <script src="matter.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
